@@ -4,7 +4,9 @@
 
 An end-to-end Power BI project for **Trivana Home Appliances Pvt Ltd**, a fictional Indian consumer-durables brand. Trivana sources 120 appliance models (ACs, refrigerators, washing machines, water purifiers, kitchen appliances, fans and coolers) from 18 contract manufacturers and importers. It sells them to dealers from 6 regional warehouses: Bhiwandi, Gurugram, Bengaluru, Chennai, Kolkata and Ahmedabad. The data covers two fiscal years (FY2024-25 and FY2025-26, April to March), with values in ₹. The report tracks supplier delivery performance (OTIF), customer fill rate and stockouts, inventory health (days of supply, turns, excess stock) and outbound freight cost.
 
-![Executive Summary](images/01_executive_summary.jpg)
+![Overview page](images/01_executive_summary.jpg)
+
+<p align="center"><img src="images/supply_network.gif" width="520" alt="Animated supply network: suppliers, port, DC hub, regional DC and dealers with moving shipments"><br><sub>The animated supply-network GIF that sits in the report's filter panel (made for this project with <code>scripts/make_gif.py</code>)</sub></p>
 
 ---
 
@@ -56,14 +58,16 @@ Together these protect roughly **₹5–6 Cr a year of margin and cost**, and fr
 
 ## 5. Dashboard pages
 
+The report uses a dark "control tower" layout. A left panel holds the synced filters (fiscal year, category, region, ABC class) and an animated supply-network GIF. A pill-shaped page navigator sits in the top bar, and every chart filters the page when clicked.
+
 | Page | What it answers |
 |---|---|
-| **Executive Summary** | Net sales, lost sales, supplier OTIF and its change, customer fill rate, freight % of sales; monthly OTIF against last year with lost sales; lost sales by category; days of supply by ABC class; regular vs expedited freight by quarter; key insights |
-| **Supplier Performance** | On-time %, in-full %, average delay, the problem suppliers' share of failures, lead-time slip, open overdue lines; OTIF of the 3 problem suppliers vs the rest by month; PO lines by delay band; a supplier scorecard; lost sales by supplier |
-| **Inventory & Freight** | Period-end inventory, days of supply, turns, excess stock, stockout rate, expedited freight; month-end inventory by ABC class; expedited freight and freight % of sales against last year; a list of over-stocked models; recommendations with ₹ impact |
+| **Overview** | KPI tiles (net sales, lost sales, supplier OTIF, fill rate, days of supply, freight % of sales); sparklines for sales, OTIF and express freight; monthly OTIF against last year with lost sales; an OTIF gauge against the 95% target; a purchase-order funnel (due → received → on time → on time & in full); a lost-sales donut by category; key insights |
+| **Suppliers** | On-time %, in-full %, average delay, the problem suppliers' share of failures, lead-time slip, open overdue lines; a supplier bubble chart (delay vs OTIF, bubble = PO value); OTIF of the 3 problem suppliers vs the rest by month; a supplier scorecard; PO lines by delay band |
+| **Inventory & Freight** | Period-end inventory, turns, C-class days of supply, excess stock, stockout rate, express freight; month-end inventory by ABC class; express freight and freight % of sales against last year; a list of over-stocked models; excess stock by ABC class; recommendations with ₹ impact |
 
-![Supplier Performance](images/02_supplier_performance.jpg)
-![Inventory & Freight](images/03_inventory_freight.jpg)
+![Suppliers page](images/02_supplier_performance.jpg)
+![Inventory & Freight page](images/03_inventory_freight.jpg)
 
 ## 6. Data model
 
@@ -90,6 +94,7 @@ fact_purchase_orders  fact_inventory  fact_shipments
 | `dim_supplier` | 18 | Supplier, city, state, country, domestic / import, planned lead time, category |
 | `dim_warehouse` | 6 | Warehouse, city, state, region |
 | `dim_date` | 730 | DAX calendar with fiscal year, fiscal quarter and fiscal month (April–March) |
+| `PO Funnel` | 4 | Small DAX table of funnel stages (due → received → on time → on time & in full) that drives the funnel visual |
 
 - Purchase orders join the calendar on the **promised date** (OTIF is measured when a line is due). The order date has an inactive relationship. Shipments have an inactive relationship to the destination warehouse.
 - Inventory value, excess stock and days of supply are **semi-additive**: they use the last month in the filter context.
@@ -97,7 +102,7 @@ fact_purchase_orders  fact_inventory  fact_shipments
 
 ## 7. DAX highlights
 
-There are 72 measures in display folders: Supplier Performance, Sales & Service, Inventory, Freight and Cards.
+There are 78 measures in display folders: Supplier Performance, Sales & Service, Inventory, Freight and Cards.
 
 ```DAX
 OTIF % = DIVIDE ( [OTIF Lines], [PO Lines] )
@@ -120,13 +125,17 @@ DIVIDE ( [Freight Cost], CALCULATE ( [Sales Value], REMOVEFILTERS ( dim_product 
 
 XS Excess Value =                               -- drives the over-stocked models list
 VAR v = [Excess Inventory Value] RETURN IF ( v > 0, v )
+
+PO Funnel Value =                               -- one measure feeds all four funnel stages
+VAR s = SELECTEDVALUE ( 'PO Funnel'[Order] )
+RETURN SWITCH ( s, 1, [PO Lines], 2, [Received Lines], 3, [On-Time Lines], 4, [OTIF Lines] )
 ```
 
 The full list is in [`DAX_Measures.md`](DAX_Measures.md). The key figures were checked in DAX query view against an independent pandas calculation and match for both years: OTIF 90.7% / 69.7%, problem suppliers' share of failures 44.9% / 88.5%, net sales ₹732.28 / ₹754.03 Cr, lost sales ₹0.32 / ₹25.65 Cr, days of supply 46.1 / 42.4, C-class days of supply 84.1 / 125.4, excess stock ₹1.43 / ₹3.95 Cr, expedited freight ₹0.01 / ₹1.89 Cr and inventory turns 9.64 / 10.76.
 
 ## 8. Tools and techniques
 
-Power BI Desktop · Power Query (M) · DAX · star schema with multiple fact tables at different grains · supply-chain KPIs (OTIF, on-time, in-full, fill rate, stockout rate, lead-time slip, days of supply, inventory turns, excess stock, freight % of sales) · ABC classification · semi-additive snapshot measures · inactive relationships · time intelligence (SAMEPERIODLASTYEAR) · heatmap and gradient conditional formatting · synced slicers · page navigator · **PBIP / TMDL / PBIR project format** (the model and every visual are text files, so changes can be reviewed in Git) · Python (pandas, NumPy) with a daily inventory simulation to generate the dataset
+Power BI Desktop · Power Query (M) · DAX · star schema with multiple fact tables at different grains · supply-chain KPIs (OTIF, on-time, in-full, fill rate, stockout rate, lead-time slip, days of supply, inventory turns, excess stock, freight % of sales) · ABC classification · semi-additive snapshot measures · inactive relationships · time intelligence (SAMEPERIODLASTYEAR) · gauge against target, funnel, bubble chart, donuts and sparklines · heatmap and gradient conditional formatting · dark custom theme · animated GIF in an image visual · synced slicers · page navigator · **PBIP / TMDL / PBIR project format** (the model and every visual are text files, so changes can be reviewed in Git) · Python (pandas, NumPy) with a daily inventory simulation to generate the dataset
 
 ## 9. Repository structure
 
@@ -137,6 +146,7 @@ Power BI Desktop · Power Query (M) · DAX · star schema with multiple fact tab
 ├── Supply_Chain_Inventory_Dashboard.Report/         # report pages and visuals (PBIR JSON)
 ├── data/                                            # 6 CSV source tables
 ├── scripts/generate_data.py                         # reproducible data generator
+├── scripts/make_gif.py                              # draws the animated supply-network GIF (Pillow)
 ├── DAX_Measures.md
 └── images/                                          # dashboard screenshots
 ```

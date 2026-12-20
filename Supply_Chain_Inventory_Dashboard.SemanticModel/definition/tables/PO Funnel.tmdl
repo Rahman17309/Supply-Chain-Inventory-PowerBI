@@ -1,0 +1,24 @@
+table 'PO Funnel'
+	lineageTag: 5a948f9a-aa26-45f4-9d6e-3fc7dc3b6879
+
+	column Stage
+		dataType: string
+		lineageTag: 2575f2f2-af0c-492a-85a9-610633837ffe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4f42d1bc-17f6-4c4e-92cb-1e9e09031345
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+	partition 'PO Funnel' = calculated
+		mode: import
+		source = DATATABLE ( "Stage", STRING, "Order", INTEGER, { { "PO lines due", 1 }, { "Received", 2 }, { "On time", 3 }, { "On time & in full", 4 } } )
+

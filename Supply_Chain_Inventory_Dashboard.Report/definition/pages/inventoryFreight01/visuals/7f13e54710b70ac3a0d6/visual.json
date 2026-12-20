@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "7f13e54710b70ac3a0d6",
   "position": {
-    "x": 24,
-    "y": 54,
+    "x": 1264,
+    "y": 26,
     "z": 5,
-    "height": 34,
-    "width": 640,
+    "height": 44,
+    "width": 620,
     "tabOrder": 5
   },
   "visual": {
@@ -20,7 +20,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E3A66'"
+                      "Value": "'#16181F'"
                     }
                   }
                 }
@@ -45,7 +45,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2B4F86'"
+                      "Value": "'#1E2130'"
                     }
                   }
                 }
@@ -70,7 +70,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F59E0B'"
+                      "Value": "'#2B2F3D'"
                     }
                   }
                 }
@@ -97,7 +97,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DCE6F7'"
+                      "Value": "'#9AA0AE'"
                     }
                   }
                 }
@@ -113,7 +113,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -145,7 +145,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -161,7 +161,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F1E33'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -177,7 +177,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -188,6 +188,38 @@
         }
       ],
       "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3A3F4E'"
+                    }
+                  }
+                }
+              }
+            },
+            "weight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "selected"
+          }
+        },
         {
           "properties": {
             "show": {

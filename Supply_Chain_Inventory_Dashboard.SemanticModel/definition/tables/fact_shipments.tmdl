@@ -1,65 +1,63 @@
 table fact_shipments
-	lineageTag: f28dcf03-341e-4410-9db1-519de17bcbaf
+	lineageTag: 95e24c89-6132-4ed6-bc10-fa462d7a6708
 
 	column ShipmentID
 		dataType: string
-		lineageTag: b399e313-6460-42c3-bd64-7c2738a454b4
+		lineageTag: 0414af31-38b5-4c44-b79f-289e4a33967f
 		summarizeBy: none
 		sourceColumn: ShipmentID
 
 	column ShipDate
 		dataType: dateTime
 		formatString: dd-mmm-yyyy
-		lineageTag: 18e9cb9a-66d0-4e05-b842-ecdab72484d4
+		lineageTag: d175ceb0-7c85-4cb8-a2c3-1ef1e5c03bf9
 		summarizeBy: none
 		sourceColumn: ShipDate
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column OriginWarehouseID
 		dataType: int64
 		isHidden
-		lineageTag: cd3506e5-c735-4dc3-adb1-afe26ab0054e
+		lineageTag: 8594af6f-5c66-4054-a067-db1a8011ace0
 		summarizeBy: none
 		sourceColumn: OriginWarehouseID
 
 	column DestWarehouseID
 		dataType: int64
 		isHidden
-		lineageTag: 2d8b5002-1d74-49af-b12c-4e65ae3a25a2
+		lineageTag: bfb1b540-01b6-4ca9-928e-b153f975e7c4
 		summarizeBy: none
 		sourceColumn: DestWarehouseID
 
 	column Mode
 		dataType: string
-		lineageTag: 15839d79-a63d-4e13-a55c-1c225baa81ab
+		lineageTag: d153caa6-7622-4804-add0-de05b00bfe93
 		summarizeBy: none
 		sourceColumn: Mode
 
 	column ShipmentType
 		dataType: string
-		lineageTag: 3b96f7a0-9753-4000-8ed1-f91c88e11e73
+		lineageTag: 69ccaaf3-564c-4d3b-999d-e5f20b72f557
 		summarizeBy: none
 		sourceColumn: ShipmentType
 
 	column WeightKg
 		dataType: double
 		formatString: #,0.##
-		lineageTag: 7b71caf8-0ce0-4704-91e0-3407be0da2fc
+		lineageTag: 5aabce32-7ce1-40d8-876f-77c2a1171bd3
 		summarizeBy: none
 		sourceColumn: WeightKg
 
 	column FreightCost
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: efc4edb0-4faf-4ec9-a21d-4ebde225e100
+		lineageTag: d9d2d8a4-8ae5-4c83-bac3-1a58a6050181
 		summarizeBy: none
 		sourceColumn: FreightCost
 
 	column DeliveredOnTime
 		dataType: int64
 		formatString: 0
-		lineageTag: 0b8e4219-9d1c-48c5-822d-bf0959471649
+		lineageTag: 08dd19e5-df2e-4dba-9f61-c1be094d27d6
 		summarizeBy: none
 		sourceColumn: DeliveredOnTime
 

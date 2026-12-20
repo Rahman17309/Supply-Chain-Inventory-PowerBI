@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "1c5c2d04ce265997e75f",
   "position": {
-    "x": 0,
-    "y": 0,
-    "z": 0,
-    "height": 96,
-    "width": 1920,
-    "tabOrder": 0
+    "x": 20,
+    "y": 26,
+    "z": 1,
+    "height": 84,
+    "width": 256,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "textbox",
@@ -19,12 +19,33 @@
               {
                 "textRuns": [
                   {
-                    "value": "Trivana Home Appliances  ·  Supply Chain & Inventory",
+                    "value": "TRIVANA",
                     "textStyle": {
                       "fontSize": "20pt",
                       "color": "#FFFFFF",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "  ⟋",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#F5D547",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Supply chain control tower",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#9AA0AE",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
@@ -54,25 +75,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#13294B'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -85,25 +88,48 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#13294B'"
-                    }
-                  }
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "eae6ad6176f08ff7c2cf",
+  "position": {
+    "x": 1336,
+    "y": 720,
+    "z": 54,
+    "height": 344,
+    "width": 568,
+    "tabOrder": 54
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "✦ Key insights · FY26 vs FY25",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#F5D547",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Supplier OTIF fell from 90.7% to 69.7% (-21.0 pts). Late lines now arrive 15.0 days late on average (4.2 days in FY25).",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Three suppliers (Coolbreeze, Arctic Line, Sudha) caused 88.5% of failed PO lines. The other 15 suppliers improved to 93.5% OTIF.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Stockouts of A-class ACs, refrigerators and washing machines lost ₹25.65 Cr of sales (3.3% of demand). Sales grew only 3.0%.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Express cross-shipping to save sales cost ₹1.89 Cr, so freight rose from 2.11% to 2.41% of sales.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• At the same time C-class models are over-stocked: 125 days of supply (84 in FY25). Excess stock is up from ₹1.43 Cr to ₹3.95 Cr.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E2130'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3A3F4E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

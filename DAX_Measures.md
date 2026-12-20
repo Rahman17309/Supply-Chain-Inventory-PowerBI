@@ -1,6 +1,6 @@
 # DAX Measures — Supply Chain & Inventory Dashboard
 
-72 measures in the `_Measures` table, grouped by display folder.
+78 measures in the `_Measures` table, grouped by display folder.
 
 
 ## Supplier Performance
@@ -22,6 +22,12 @@
 | Avg Planned Lead Days | `AVERAGEX ( fact_purchase_orders, RELATED ( dim_supplier[PlannedLeadDays] ) )` |
 | Lead Time Slip (days) | `[Avg Actual Lead Days] - [Avg Planned Lead Days]` |
 | Open Overdue Lines | `CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[Status] = "Open - overdue" )` |
+| Received Lines | `CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[Status] = "Received" )` |
+| On-Time Lines | `CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[OnTime] = 1 )` |
+| OTIF Target | `0.95` |
+| Gauge Min | `0` |
+| Gauge Max | `1` |
+| PO Funnel Value | `VAR s = SELECTEDVALUE ( 'PO Funnel'[Order] ) RETURN SWITCH ( s, 1, [PO Lines], 2, [Received Lines], 3, [On-Time Lines], 4, [OTIF Lines] )` |
 | Problem Supplier OTIF % | `CALCULATE ( [OTIF %], fact_purchase_orders[SupplierID] IN { 1, 3, 6 } )` |
 | Other Supplier OTIF % | `CALCULATE ( [OTIF %], NOT fact_purchase_orders[SupplierID] IN { 1, 3, 6 } )` |
 | Problem Supplier Share of Failures % | `DIVIDE ( CALCULATE ( [Failed Lines], fact_purchase_orders[SupplierID] IN { 1, 3, 6 } ), [Failed Lines] )` |
@@ -100,11 +106,12 @@
 | Expedited Freight L | `DIVIDE ( [Expedited Freight], 1e5 )` |
 | Excess Inventory Value L | `DIVIDE ( [Excess Inventory Value], 1e5 )` |
 
-## Calculated columns
+## Calculated columns and tables
 
-| Table | Column | DAX |
-|---|---|---|
-| fact_purchase_orders | Delay Band | `SWITCH ( TRUE (), fact_purchase_orders[Status] = "Open - overdue", "Still open", fact_purchase_orders[DelayDays] <= 0, "On time", fact_purchase_orders[DelayDays] <= 3, "1-3 days late", fact_purchase_orders[DelayDays] <= 7, "4-7 days late", fact_purchase_orders[DelayDays] <= 14, "8-14 days late", "15+ days late" )` |
+| Object | DAX |
+|---|---|
+| fact_purchase_orders[Delay Band] | `SWITCH ( TRUE (), fact_purchase_orders[Status] = "Open - overdue", "Still open", fact_purchase_orders[DelayDays] <= 0, "On time", fact_purchase_orders[DelayDays] <= 3, "1-3 days late", fact_purchase_orders[DelayDays] <= 7, "4-7 days late", fact_purchase_orders[DelayDays] <= 14, "8-14 days late", "15+ days late" )` |
+| 'PO Funnel' (table) | `DATATABLE ( "Stage", STRING, "Order", INTEGER, { { "PO lines due", 1 }, { "Received", 2 }, { "On time", 3 }, { "On time & in full", 4 } } )` |
 
 ## Date table
 

@@ -21,4 +21,5 @@ ref table fact_inventory
 ref table fact_shipments
 ref table dim_date
 ref table _Measures
+ref table 'PO Funnel'
 

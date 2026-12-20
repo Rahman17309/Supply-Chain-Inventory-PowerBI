@@ -1,28 +1,78 @@
 {
-  "name": "Trivana Vivid",
+  "name": "Trivana Dark",
   "dataColors": [
-    "#4F46E5",
-    "#0D9488",
-    "#F59E0B",
-    "#E11D48",
-    "#0284C7",
-    "#DB2777",
-    "#818CF8",
-    "#14B8A6",
+    "#8B7CF6",
+    "#19D3C5",
+    "#F5D547",
+    "#E14BD7",
+    "#22C55E",
+    "#38BDF8",
+    "#F43F5E",
     "#FB923C",
-    "#22C55E"
+    "#A3E635",
+    "#C084FC"
   ],
-  "foreground": "#0F1E33",
-  "foregroundNeutralSecondary": "#44546A",
-  "background": "#FFFFFF",
-  "backgroundLight": "#EEF2F8",
-  "tableAccent": "#4F46E5",
-  "good": "#0D9488",
-  "neutral": "#F59E0B",
-  "bad": "#E11D48",
-  "maximum": "#E11D48",
-  "center": "#FDE68A",
-  "minimum": "#99F6E4",
-  "hyperlink": "#4F46E5",
-  "visitedHyperlink": "#13294B"
+  "foreground": "#E6E8EE",
+  "foregroundNeutralSecondary": "#9AA0AE",
+  "foregroundNeutralTertiary": "#6B7280",
+  "background": "#16181F",
+  "backgroundLight": "#1E2130",
+  "backgroundNeutral": "#2A2E3A",
+  "tableAccent": "#8B7CF6",
+  "good": "#22C55E",
+  "neutral": "#F5D547",
+  "bad": "#F43F5E",
+  "maximum": "#8B7CF6",
+  "center": "#F5D547",
+  "minimum": "#F43F5E",
+  "hyperlink": "#8B7CF6",
+  "visitedHyperlink": "#C084FC",
+  "textClasses": {
+    "callout": {
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "color": "#E6E8EE"
+    },
+    "label": {
+      "color": "#9AA0AE"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#16181F"
+              }
+            }
+          }
+        ],
+        "tooltip": [
+          {
+            "background": {
+              "solid": {
+                "color": "#1E2130"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "titleFontColor": {
+              "solid": {
+                "color": "#9AA0AE"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
 }

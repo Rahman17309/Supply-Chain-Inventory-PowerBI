@@ -1,152 +1,150 @@
 table fact_inventory
-	lineageTag: 78d091b7-c8d9-4229-a1da-7a609203015a
+	lineageTag: c5b5c63f-8801-4dd7-ab6f-2e1dcd436128
 
 	column MonthStart
 		dataType: dateTime
 		formatString: dd-mmm-yyyy
-		lineageTag: 697d68fc-5126-4f7f-ab42-97397ed32bf7
+		lineageTag: b8075c3b-7f0f-4066-b771-2fab15895a8a
 		summarizeBy: none
 		sourceColumn: MonthStart
-
-		annotation UnderlyingDateTimeDataType = Date
 
 	column SKU
 		dataType: string
 		isHidden
-		lineageTag: 3b3aead4-bcd3-44c5-86ae-7765223f3afd
+		lineageTag: 38fb394a-c25a-41e3-bfcf-4c853f61bc75
 		summarizeBy: none
 		sourceColumn: SKU
 
 	column WarehouseID
 		dataType: int64
 		isHidden
-		lineageTag: 54a31177-b458-4e8b-86d7-c2efbe94d5a0
+		lineageTag: ec82555e-28bc-4a7c-993c-14c28b4ff2a4
 		summarizeBy: none
 		sourceColumn: WarehouseID
 
 	column SupplierID
 		dataType: int64
 		isHidden
-		lineageTag: 18aa1a3f-e42a-44c5-a967-44ed5aafb550
+		lineageTag: 2b589b17-1e7f-4c8a-8fb4-dcdf4ab816f1
 		summarizeBy: none
 		sourceColumn: SupplierID
 
 	column OpeningUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: c4d9d235-0c91-48e2-8ed9-00e47d74582e
+		lineageTag: cf8a02f7-fdef-45c7-9705-b6fb87f47f7f
 		summarizeBy: none
 		sourceColumn: OpeningUnits
 
 	column ReceiptUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: bdf2aba5-dca9-464c-81e3-8eaabfecedba
+		lineageTag: d970796e-e7dd-4d2f-a628-51a550bddc57
 		summarizeBy: none
 		sourceColumn: ReceiptUnits
 
 	column DemandUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: 85f832e5-df91-4330-85c5-badcf1658ae7
+		lineageTag: 0b0f9421-2b05-490b-9019-ac03a791277c
 		summarizeBy: none
 		sourceColumn: DemandUnits
 
 	column LocalSalesUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: 68cc518a-176e-487a-91b5-d9b2943db38b
+		lineageTag: f7f0f32e-3a73-40d1-83ff-a80f704282be
 		summarizeBy: none
 		sourceColumn: LocalSalesUnits
 
 	column CrossShipInUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: d0033da9-63b3-494f-8015-8e9b3a70fccb
+		lineageTag: d3d2c3b8-deb3-4fe8-834f-f7b92f8fda4a
 		summarizeBy: none
 		sourceColumn: CrossShipInUnits
 
 	column CrossShipOutUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: 0f23f346-5e19-4ce8-a47a-9fa9e437a8bc
+		lineageTag: dfd24f9e-49d0-472e-8bf8-8c90a49cac35
 		summarizeBy: none
 		sourceColumn: CrossShipOutUnits
 
 	column LostSalesUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: 6611d372-1b20-4864-8bd7-6dcb20713d94
+		lineageTag: b73de4fd-5ba4-43e2-a424-9d2d77bacf78
 		summarizeBy: none
 		sourceColumn: LostSalesUnits
 
 	column ClosingUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: bb16f4eb-35dd-4188-a25f-679a324b7ad3
+		lineageTag: 7c3f24d0-e8fd-4c2b-93c2-fac9c8072e6b
 		summarizeBy: none
 		sourceColumn: ClosingUnits
 
 	column StockoutDays
 		dataType: int64
 		formatString: 0
-		lineageTag: 85aef281-a2e4-4c86-a60f-423035ef3fa0
+		lineageTag: efedab2c-66e2-48cf-91dd-cc2220b6e37d
 		summarizeBy: none
 		sourceColumn: StockoutDays
 
 	column AvgOnHandUnits
 		dataType: double
 		formatString: #,0.##
-		lineageTag: 522608bf-8409-4fbf-9eb2-4a21fccccce2
+		lineageTag: b1f0a9b1-ef57-4271-a7ff-763243988ced
 		summarizeBy: none
 		sourceColumn: AvgOnHandUnits
 
 	column SoldUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: d2a04d51-bcf6-467e-b226-376407e56409
+		lineageTag: ada5217f-7762-46c2-9187-7a07a06d92d0
 		summarizeBy: none
 		sourceColumn: SoldUnits
 
 	column SalesValue
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: 08a047ed-b7eb-4f05-b905-4aef368e4896
+		lineageTag: 9d3b256b-b52e-44a0-9ee2-fe81753e74e4
 		summarizeBy: none
 		sourceColumn: SalesValue
 
 	column COGS
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: 6708a7e9-393d-4cca-9d5b-8c1261b1da81
+		lineageTag: 212568d6-b861-4602-81db-c8dcf4e3b2f9
 		summarizeBy: none
 		sourceColumn: COGS
 
 	column LostSalesValue
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: 6d280d21-f737-4061-af9b-cd2b22d429c0
+		lineageTag: 69987edc-8ab7-4088-b277-2fd1636444ce
 		summarizeBy: none
 		sourceColumn: LostSalesValue
 
 	column ClosingValue
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: 92cead30-46d6-4f8c-87d4-64a7caaec279
+		lineageTag: f6ed018f-0f11-4ed1-a618-c715344927bb
 		summarizeBy: none
 		sourceColumn: ClosingValue
 
 	column ExcessUnits
 		dataType: int64
 		formatString: 0
-		lineageTag: bfd7e955-e57b-4755-b4d5-043be78643c0
+		lineageTag: 970165a0-da0c-48c5-8b62-04f3cb572d53
 		summarizeBy: none
 		sourceColumn: ExcessUnits
 
 	column ExcessValue
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: bcf25ef8-9d91-44db-8dd0-5dad257e802f
+		lineageTag: 379cebc8-e264-45f9-97d1-3fe0307856a3
 		summarizeBy: none
 		sourceColumn: ExcessValue
 

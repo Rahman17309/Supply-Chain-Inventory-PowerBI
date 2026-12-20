@@ -1,33 +1,33 @@
 table dim_warehouse
-	lineageTag: 4c552eba-ab97-4fe3-a7ed-aaf113e67275
+	lineageTag: cf4fc716-3391-4134-aa8a-27ee5d8b873a
 
 	column WarehouseID
 		dataType: int64
-		lineageTag: aebff0cf-51a5-46c5-844a-7171ee4bef0e
+		lineageTag: cfa50253-6e57-46e4-8059-fa797e27c9f4
 		summarizeBy: none
 		sourceColumn: WarehouseID
 
 	column Warehouse
 		dataType: string
-		lineageTag: 49033eef-8ac2-4c60-8079-23eba6f43427
+		lineageTag: af7e5a60-175c-4a24-b7b4-dede0b975a51
 		summarizeBy: none
 		sourceColumn: Warehouse
 
 	column City
 		dataType: string
-		lineageTag: 98234b9a-207e-493e-bead-9dc2f97afec5
+		lineageTag: 30dd301f-496d-40a6-9368-5f757889c411
 		summarizeBy: none
 		sourceColumn: City
 
 	column State
 		dataType: string
-		lineageTag: f3367bcd-0205-4875-a572-db9c1a5b2a41
+		lineageTag: 608af735-db86-4164-924d-a7ea728f56bf
 		summarizeBy: none
 		sourceColumn: State
 
 	column Region
 		dataType: string
-		lineageTag: e5f6465f-cd75-42ee-9567-641174d12bc5
+		lineageTag: 22d86991-4ee1-48db-88e5-28604891fede
 		summarizeBy: none
 		sourceColumn: Region
 

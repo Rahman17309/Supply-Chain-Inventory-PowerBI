@@ -2,105 +2,84 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "5621a55194fcb53e0c87",
   "position": {
-    "x": 24,
-    "y": 112,
-    "z": 20,
-    "height": 124,
-    "width": 298,
-    "tabOrder": 20
+    "x": 26,
+    "y": 976,
+    "z": 21,
+    "height": 80,
+    "width": 244,
+    "tabOrder": 21
   },
   "visual": {
-    "visualType": "card",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#19D3C5",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
                     }
                   },
-                  "Property": "Closing Inventory Value Cr"
-                }
+                  {
+                    "value": "Supplier → Port → DC → Dealer",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
               },
-              "queryRef": "_Measures.Closing Inventory Value Cr",
-              "nativeQueryRef": "Closing Inventory Value Cr",
-              "displayName": "Inventory (period end)"
-            }
-          ]
-        }
-      }
-    },
-    "objects": {
-      "labels": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "28D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0D9488'"
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#E14BD7",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Express cross-ship between DCs",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
                     }
                   }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#44546A'"
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#F5D547",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Late supplier lane (+15 days)",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#E6E8EE",
+                      "fontFamily": "Segoe UI"
                     }
                   }
-                }
+                ]
               }
-            }
+            ]
           }
         }
       ]
@@ -119,7 +98,7 @@
           }
         }
       ],
-      "subTitle": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -132,103 +111,60 @@
           }
         }
       ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E6F7F5'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
       "border": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0D9488'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             },
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
+                  "Value": "18D"
                 }
               }
             }
           }
         }
       ],
-      "dropShadow": [
+      "padding": [
         {
           "properties": {
-            "show": {
+            "top": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "14D"
                 }
               }
             },
-            "preset": {
+            "left": {
               "expr": {
                 "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "18D"
                 }
               }
             },
-            "transparency": {
+            "right": {
               "expr": {
                 "Literal": {
-                  "Value": "85D"
+                  "Value": "18D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

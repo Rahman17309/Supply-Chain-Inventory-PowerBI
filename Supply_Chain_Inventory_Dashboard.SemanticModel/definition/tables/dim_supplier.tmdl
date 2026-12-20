@@ -1,52 +1,52 @@
 table dim_supplier
-	lineageTag: dff53579-1b8b-4eb6-b3c8-05ff41cd249c
+	lineageTag: 30033b9d-8cf8-441a-9066-ba68262c3fe3
 
 	column SupplierID
 		dataType: int64
-		lineageTag: 00ec645f-aebb-447e-bd0c-596b2db5e616
+		lineageTag: 135009fe-74ff-4e85-8e00-1a6a3fcdcf10
 		summarizeBy: none
 		sourceColumn: SupplierID
 
 	column Supplier
 		dataType: string
-		lineageTag: 9d9fcd5c-ad0e-4fbf-8e93-0c0bef774296
+		lineageTag: 8d5806d2-b7a1-4d6d-a626-7ef5492b8f07
 		summarizeBy: none
 		sourceColumn: Supplier
 
 	column City
 		dataType: string
-		lineageTag: 2f3aeef8-f800-476a-8be8-e6a2ac0b45f9
+		lineageTag: bb92de2f-1ecd-4263-8811-5ae532ca9d88
 		summarizeBy: none
 		sourceColumn: City
 
 	column State
 		dataType: string
-		lineageTag: 01db8fe6-c439-490b-b32b-b777729fd61d
+		lineageTag: a421637c-c26c-4044-8da3-c5b74f2cc326
 		summarizeBy: none
 		sourceColumn: State
 
 	column Country
 		dataType: string
-		lineageTag: e4226c05-5a88-41e4-96a9-017ffd22049e
+		lineageTag: 9edb2512-4c8c-46c8-b6df-3e27e76de102
 		summarizeBy: none
 		sourceColumn: Country
 
 	column SupplierType
 		dataType: string
-		lineageTag: 6a7c780a-aff6-4718-84b8-dd17f51f5ba3
+		lineageTag: 33853f1c-c915-4967-b832-7b767c5f7d0d
 		summarizeBy: none
 		sourceColumn: SupplierType
 
 	column PlannedLeadDays
 		dataType: int64
 		formatString: 0
-		lineageTag: 80d4d8ed-d76f-4706-8112-177706bb4cec
+		lineageTag: 9c0c85d2-aea3-4605-8e0d-7e7e1cbe737f
 		summarizeBy: none
 		sourceColumn: PlannedLeadDays
 
 	column Category
 		dataType: string
-		lineageTag: 1d154cf1-742f-4fd6-8506-1de0bbcc853d
+		lineageTag: a05c9064-0780-4d34-b63d-a92bce019577
 		summarizeBy: none
 		sourceColumn: Category
 

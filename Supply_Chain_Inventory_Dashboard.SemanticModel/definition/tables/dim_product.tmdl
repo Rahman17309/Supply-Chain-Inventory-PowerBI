@@ -1,55 +1,55 @@
 table dim_product
-	lineageTag: 569b402a-ce85-420d-99cd-6af258a82c37
+	lineageTag: 31f98a79-2388-4000-bf4c-eecf03ae3c9b
 
 	column SKU
 		dataType: string
-		lineageTag: 9af9848d-890c-4865-afa5-895761e4112c
+		lineageTag: 759e315c-9a0c-4e0c-8d65-37d78e72e522
 		summarizeBy: none
 		sourceColumn: SKU
 
 	column Product
 		dataType: string
-		lineageTag: c77f26a2-23b3-4171-a571-089406ee6101
+		lineageTag: a0d1fab6-9cd1-49b4-b55a-1ae7ac02d53f
 		summarizeBy: none
 		sourceColumn: Product
 
 	column Category
 		dataType: string
-		lineageTag: 9a460ecb-354a-475c-aa61-9d0a579acee4
+		lineageTag: 732ca2ec-386d-405a-9161-4be97802c5dc
 		summarizeBy: none
 		sourceColumn: Category
 
 	column ABCClass
 		dataType: string
-		lineageTag: 9cf15628-870c-4306-adbb-f8d1521a6ce6
+		lineageTag: 9d42a8d0-cde3-45e4-a762-f5f00e9741f9
 		summarizeBy: none
 		sourceColumn: ABCClass
 
 	column SupplierID
 		dataType: int64
 		isHidden
-		lineageTag: 67fddcd6-f2af-44f1-a043-afcfa0cba1a9
+		lineageTag: 71e2748a-4668-45b0-8b9f-fc11ecbd7145
 		summarizeBy: none
 		sourceColumn: SupplierID
 
 	column UnitPrice
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: 5fc5d603-8c45-4641-9246-a26acb6ba8cc
+		lineageTag: 6d80b44a-02f6-4943-abbf-d80ec7fcade0
 		summarizeBy: none
 		sourceColumn: UnitPrice
 
 	column UnitCost
 		dataType: double
 		formatString: \₹#,0
-		lineageTag: 67914d67-5ec2-425c-b084-d41899806771
+		lineageTag: 6592680a-3091-4f8a-b08a-fd886a201230
 		summarizeBy: none
 		sourceColumn: UnitCost
 
 	column WeightKg
 		dataType: double
 		formatString: #,0.##
-		lineageTag: 3da81012-6487-4e7f-9ccc-e159095d4e84
+		lineageTag: c453f4eb-845f-434e-981e-156b9243c3c7
 		summarizeBy: none
 		sourceColumn: WeightKg
 
