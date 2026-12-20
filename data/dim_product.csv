@@ -1,0 +1,121 @@
+SKU,Product,Category,ABCClass,SupplierID,UnitPrice,UnitCost,WeightKg
+TRV-0001,1.0T 3-Star Split AC,Air Conditioners,A,1,46590,32794.0,54.6
+TRV-0002,1.5T 3-Star Split AC,Air Conditioners,B,1,30290,22947.0,52.6
+TRV-0003,1.5T 5-Star Inverter AC,Air Conditioners,A,1,31090,21920.0,44.5
+TRV-0004,2.0T 3-Star Split AC,Air Conditioners,B,18,43490,32282.0,46.0
+TRV-0005,1.5T Window AC,Air Conditioners,A,1,41290,27515.0,53.9
+TRV-0006,1.0T 5-Star Inverter AC,Air Conditioners,A,1,46190,32123.0,56.9
+TRV-0007,2.0T 5-Star Inverter AC,Air Conditioners,A,1,46690,31724.0,46.5
+TRV-0008,1.5T Hot & Cold AC,Air Conditioners,B,2,31690,23080.0,52.2
+TRV-0009,0.8T Compact AC,Air Conditioners,A,1,35790,24947.0,46.5
+TRV-0010,1.0T 3-Star Split AC Pro,Air Conditioners,A,1,31090,21998.0,41.5
+TRV-0011,1.5T 3-Star Split AC Pro,Air Conditioners,A,1,38490,28608.0,51.3
+TRV-0012,1.5T 5-Star Inverter AC Pro,Air Conditioners,A,1,47990,35535.0,44.8
+TRV-0013,2.0T 3-Star Split AC Pro,Air Conditioners,A,1,44390,29918.0,40.9
+TRV-0014,1.5T Window AC Pro,Air Conditioners,A,1,46890,34065.0,51.4
+TRV-0015,1.0T 5-Star Inverter AC Pro,Air Conditioners,A,1,38990,27951.0,39.7
+TRV-0016,2.0T 5-Star Inverter AC Pro,Air Conditioners,A,1,43990,31106.0,48.5
+TRV-0017,1.5T Hot & Cold AC Pro,Air Conditioners,A,1,43190,30896.0,48.4
+TRV-0018,0.8T Compact AC Pro,Air Conditioners,A,1,28690,20188.0,41.2
+TRV-0019,190L Direct Cool,Refrigerators,A,3,53490,36555.0,47.9
+TRV-0020,240L Frost Free,Refrigerators,A,3,28890,20980.0,60.9
+TRV-0021,260L Frost Free,Refrigerators,A,3,45190,31662.0,67.6
+TRV-0022,310L Frost Free,Refrigerators,B,4,16990,11366.0,65.3
+TRV-0023,340L Convertible,Refrigerators,A,3,23090,16396.0,50.4
+TRV-0024,480L Side-by-Side,Refrigerators,A,3,35590,24845.0,54.3
+TRV-0025,560L French Door,Refrigerators,B,5,31890,21327.0,49.5
+TRV-0026,215L Direct Cool 5-Star,Refrigerators,A,3,55990,40871.0,53.3
+TRV-0027,330L Bottom Freezer,Refrigerators,A,3,50290,36797.0,58.1
+TRV-0028,185L Single Door,Refrigerators,C,4,20190,15148.0,58.3
+TRV-0029,190L Direct Cool Pro,Refrigerators,C,4,29490,21172.0,51.0
+TRV-0030,240L Frost Free Pro,Refrigerators,A,3,49390,36151.0,57.7
+TRV-0031,260L Frost Free Pro,Refrigerators,A,5,41690,30225.0,48.6
+TRV-0032,310L Frost Free Pro,Refrigerators,B,4,17790,12620.0,55.0
+TRV-0033,340L Convertible Pro,Refrigerators,C,3,20490,14727.0,50.9
+TRV-0034,480L Side-by-Side Pro,Refrigerators,A,3,41590,28892.0,61.8
+TRV-0035,560L French Door Pro,Refrigerators,A,3,58190,41212.0,66.8
+TRV-0036,215L Direct Cool 5-Star Pro,Refrigerators,B,3,37390,26512.0,70.9
+TRV-0037,330L Bottom Freezer Pro,Refrigerators,B,5,36790,25264.0,55.1
+TRV-0038,185L Single Door Pro,Refrigerators,A,3,35290,23368.0,68.0
+TRV-0039,6.5kg Semi-Auto,Washing Machines,B,7,17390,12441.0,34.0
+TRV-0040,7kg Top Load,Washing Machines,B,6,20690,15020.0,45.1
+TRV-0041,7.5kg Top Load,Washing Machines,C,7,16590,12469.0,36.1
+TRV-0042,8kg Front Load,Washing Machines,A,6,27290,19024.0,46.9
+TRV-0043,9kg Front Load,Washing Machines,B,7,21590,16307.0,37.2
+TRV-0044,7kg Front Load,Washing Machines,B,7,20090,15140.0,35.0
+TRV-0045,10kg Top Load,Washing Machines,A,6,24390,18518.0,48.1
+TRV-0046,8.5kg Semi-Auto,Washing Machines,A,6,35390,26519.0,41.3
+TRV-0047,9kg Washer Dryer,Washing Machines,A,6,32490,23593.0,38.7
+TRV-0048,6.5kg Semi-Auto Pro,Washing Machines,C,7,31890,21884.0,48.9
+TRV-0049,7kg Top Load Pro,Washing Machines,B,7,16890,12551.0,34.8
+TRV-0050,7.5kg Top Load Pro,Washing Machines,B,17,28390,21220.0,35.5
+TRV-0051,8kg Front Load Pro,Washing Machines,B,17,32690,24752.0,41.0
+TRV-0052,9kg Front Load Pro,Washing Machines,B,17,14290,9760.0,34.4
+TRV-0053,7kg Front Load Pro,Washing Machines,C,17,16890,12003.0,44.5
+TRV-0054,10kg Top Load Pro,Washing Machines,C,6,18790,13912.0,44.9
+TRV-0055,8.5kg Semi-Auto Pro,Washing Machines,C,6,17090,11491.0,48.7
+TRV-0056,9kg Washer Dryer Pro,Washing Machines,A,6,21190,15021.0,43.9
+TRV-0057,RO+UV 7L,Water Purifiers,B,8,11990,9022.0,7.3
+TRV-0058,RO+UV+UF 8L,Water Purifiers,B,8,16890,11326.0,7.8
+TRV-0059,UV Wall-Mount,Water Purifiers,B,16,21490,15464.0,11.0
+TRV-0060,RO Under-Sink,Water Purifiers,A,8,14490,10701.0,7.3
+TRV-0061,Copper RO 10L,Water Purifiers,B,8,19590,14490.0,8.1
+TRV-0062,Gravity 15L,Water Purifiers,C,9,16490,12314.0,9.6
+TRV-0063,Alkaline RO 9L,Water Purifiers,C,9,13190,9267.0,9.8
+TRV-0064,UV+UF 6L,Water Purifiers,C,16,14390,9854.0,8.2
+TRV-0065,RO+UV 7L Pro,Water Purifiers,B,9,19390,13002.0,7.5
+TRV-0066,RO+UV+UF 8L Pro,Water Purifiers,C,16,9990,7417.0,8.5
+TRV-0067,UV Wall-Mount Pro,Water Purifiers,B,9,20890,14133.0,8.4
+TRV-0068,RO Under-Sink Pro,Water Purifiers,C,9,9590,6350.0,7.4
+TRV-0069,Copper RO 10L Pro,Water Purifiers,C,16,8690,6249.0,10.0
+TRV-0070,Gravity 15L Pro,Water Purifiers,C,16,12490,8874.0,10.7
+TRV-0071,Alkaline RO 9L Pro,Water Purifiers,A,8,8590,5825.0,8.2
+TRV-0072,UV+UF 6L Pro,Water Purifiers,C,9,15990,11219.0,7.4
+TRV-0073,Mixer Grinder 750W,Kitchen Appliances,C,10,7790,5182.0,4.9
+TRV-0074,Mixer Grinder 500W,Kitchen Appliances,C,11,7790,5845.0,5.0
+TRV-0075,Induction Cooktop,Kitchen Appliances,C,11,7290,5280.0,4.6
+TRV-0076,Electric Kettle 1.5L,Kitchen Appliances,C,11,5490,3906.0,4.7
+TRV-0077,OTG 28L,Kitchen Appliances,C,12,4390,3178.0,3.7
+TRV-0078,Air Fryer 4L,Kitchen Appliances,C,11,5090,3572.0,3.6
+TRV-0079,Juicer Mixer,Kitchen Appliances,C,12,4190,2903.0,3.9
+TRV-0080,Hand Blender,Kitchen Appliances,B,11,3690,2786.0,4.8
+TRV-0081,Sandwich Maker,Kitchen Appliances,C,12,3990,2847.0,4.7
+TRV-0082,Rice Cooker 1.8L,Kitchen Appliances,C,12,7490,5342.0,4.3
+TRV-0083,Chimney 60cm,Kitchen Appliances,C,10,6990,4755.0,4.5
+TRV-0084,Microwave 20L,Kitchen Appliances,B,12,6090,4077.0,4.5
+TRV-0085,Microwave 28L Convection,Kitchen Appliances,C,10,8490,5720.0,4.9
+TRV-0086,Mixer Grinder 750W Pro,Kitchen Appliances,C,11,5990,4422.0,4.6
+TRV-0087,Mixer Grinder 500W Pro,Kitchen Appliances,C,11,3390,2437.0,3.4
+TRV-0088,Induction Cooktop Pro,Kitchen Appliances,C,11,5690,4081.0,4.0
+TRV-0089,Electric Kettle 1.5L Pro,Kitchen Appliances,C,12,7190,5320.0,4.1
+TRV-0090,OTG 28L Pro,Kitchen Appliances,A,12,8490,5705.0,3.4
+TRV-0091,Air Fryer 4L Pro,Kitchen Appliances,B,10,6390,4485.0,4.6
+TRV-0092,Juicer Mixer Pro,Kitchen Appliances,C,12,3990,2992.0,4.6
+TRV-0093,Hand Blender Pro,Kitchen Appliances,C,12,4190,2897.0,3.5
+TRV-0094,Sandwich Maker Pro,Kitchen Appliances,A,11,8490,5975.0,3.9
+TRV-0095,Rice Cooker 1.8L Pro,Kitchen Appliances,B,11,5590,4213.0,4.6
+TRV-0096,Chimney 60cm Pro,Kitchen Appliances,B,10,4290,3255.0,4.5
+TRV-0097,Microwave 20L Pro,Kitchen Appliances,C,11,2390,1781.0,4.3
+TRV-0098,Microwave 28L Convection Pro,Kitchen Appliances,B,12,5890,4292.0,3.2
+TRV-0099,Ceiling Fan 1200mm,Fans & Coolers,C,15,10190,7026.0,8.1
+TRV-0100,BLDC Ceiling Fan,Fans & Coolers,C,13,4890,3677.0,9.2
+TRV-0101,Pedestal Fan,Fans & Coolers,B,15,11990,8968.0,7.4
+TRV-0102,Wall Fan,Fans & Coolers,C,14,2890,2196.0,8.8
+TRV-0103,Desert Cooler 70L,Fans & Coolers,C,14,2690,2017.0,6.5
+TRV-0104,Personal Cooler 20L,Fans & Coolers,C,14,3290,2427.0,7.1
+TRV-0105,Tower Cooler 40L,Fans & Coolers,B,14,8490,5634.0,6.4
+TRV-0106,Exhaust Fan,Fans & Coolers,C,14,7990,5914.0,7.3
+TRV-0107,Table Fan,Fans & Coolers,C,15,2390,1769.0,9.7
+TRV-0108,Window Cooler 50L,Fans & Coolers,C,13,8890,6612.0,6.5
+TRV-0109,Tower Fan,Fans & Coolers,C,14,3090,2195.0,9.1
+TRV-0110,Ceiling Fan 1200mm Pro,Fans & Coolers,C,13,10490,7086.0,9.0
+TRV-0111,BLDC Ceiling Fan Pro,Fans & Coolers,C,14,4590,3355.0,9.9
+TRV-0112,Pedestal Fan Pro,Fans & Coolers,C,15,2390,1725.0,6.6
+TRV-0113,Wall Fan Pro,Fans & Coolers,C,13,8990,6089.0,6.7
+TRV-0114,Desert Cooler 70L Pro,Fans & Coolers,B,15,11790,8322.0,9.2
+TRV-0115,Personal Cooler 20L Pro,Fans & Coolers,C,15,7590,5120.0,9.8
+TRV-0116,Tower Cooler 40L Pro,Fans & Coolers,A,15,7690,5614.0,8.7
+TRV-0117,Exhaust Fan Pro,Fans & Coolers,B,13,3290,2339.0,7.9
+TRV-0118,Table Fan Pro,Fans & Coolers,C,15,2990,2013.0,7.4
+TRV-0119,Window Cooler 50L Pro,Fans & Coolers,B,15,6190,4464.0,8.7
+TRV-0120,Tower Fan Pro,Fans & Coolers,C,14,5990,4084.0,8.5

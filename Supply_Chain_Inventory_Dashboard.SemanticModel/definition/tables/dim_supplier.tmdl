@@ -1,0 +1,58 @@
+table dim_supplier
+	lineageTag: dff53579-1b8b-4eb6-b3c8-05ff41cd249c
+
+	column SupplierID
+		dataType: int64
+		lineageTag: 00ec645f-aebb-447e-bd0c-596b2db5e616
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+	column Supplier
+		dataType: string
+		lineageTag: 9d9fcd5c-ad0e-4fbf-8e93-0c0bef774296
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	column City
+		dataType: string
+		lineageTag: 2f3aeef8-f800-476a-8be8-e6a2ac0b45f9
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 01db8fe6-c439-490b-b32b-b777729fd61d
+		summarizeBy: none
+		sourceColumn: State
+
+	column Country
+		dataType: string
+		lineageTag: e4226c05-5a88-41e4-96a9-017ffd22049e
+		summarizeBy: none
+		sourceColumn: Country
+
+	column SupplierType
+		dataType: string
+		lineageTag: 6a7c780a-aff6-4718-84b8-dd17f51f5ba3
+		summarizeBy: none
+		sourceColumn: SupplierType
+
+	column PlannedLeadDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 80d4d8ed-d76f-4706-8112-177706bb4cec
+		summarizeBy: none
+		sourceColumn: PlannedLeadDays
+
+	column Category
+		dataType: string
+		lineageTag: 1d154cf1-742f-4fd6-8506-1de0bbcc853d
+		summarizeBy: none
+		sourceColumn: Category
+
+	partition dim_supplier = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents(DataFolder & "dim_supplier.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"SupplierID", "PlannedLeadDays"}), Typed = Table.TransformColumnTypes(Blanks, {{"SupplierID", Int64.Type}, {"Supplier", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"SupplierType", type text}, {"PlannedLeadDays", Int64.Type}, {"Category", type text}}, "en-US") in Typed
+
+	annotation PBI_ResultType = Table
+

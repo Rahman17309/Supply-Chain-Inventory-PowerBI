@@ -1,0 +1,375 @@
+table _Measures
+	lineageTag: 612e5186-576b-49ff-be5c-d51f51ce4c8f
+
+	measure 'PO Lines' = COUNTROWS ( fact_purchase_orders )
+		formatString: #,0;-#,0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 0d65d0a5-5df2-4d6e-879f-507f2e0dcd32
+
+	measure 'PO Value' = SUM ( fact_purchase_orders[OrderValue] )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 58bd9e34-054c-4fbf-941c-c8f9ddd4bf74
+
+	measure 'OTIF Lines' = CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[OTIF] = 1 )
+		formatString: #,0;-#,0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 62746714-67c4-4d77-a9ab-94d147f8e322
+
+	measure 'Failed Lines' = [PO Lines] - [OTIF Lines]
+		formatString: #,0;-#,0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 9f6c237b-3115-4c29-bf83-4d9f0fedea49
+
+	measure 'OTIF %' = DIVIDE ( [OTIF Lines], [PO Lines] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: bb7d5f1c-a19c-44e4-99dd-628c5f7746c8
+
+	measure 'OTIF % PY' = CALCULATE ( [OTIF %], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: 5fd9cf0a-a450-45fa-be0f-d8f2e8d7b185
+
+	measure 'OTIF Change (pts)' = IF ( NOT ISBLANK ( [OTIF % PY] ), ( [OTIF %] - [OTIF % PY] ) * 100 )
+		formatString: +0.0;-0.0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 33f410b8-3cc5-4966-9b23-278305062ae2
+
+	measure 'On-Time %' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[OnTime] = 1 ), [PO Lines] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: 41e4137c-6a04-4b9b-a69b-66d0b0b6dbe8
+
+	measure 'In-Full %' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[InFull] = 1 ), [PO Lines] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: 89ad2cc5-62b4-4a0a-8e56-bf1f5048a4b4
+
+	measure 'Qty Fill Rate %' = DIVIDE ( SUM ( fact_purchase_orders[QtyReceived] ), SUM ( fact_purchase_orders[QtyOrdered] ) )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: c96c07ad-aeb6-4078-aaf9-7618b0d67241
+
+	measure 'Avg Delay (late lines)' = CALCULATE ( AVERAGE ( fact_purchase_orders[DelayDays] ), fact_purchase_orders[DelayDays] > 0 )
+		formatString: 0.0\ \d
+		displayFolder: 1 Supplier Performance
+		lineageTag: 1d35a9cd-a9c1-461b-84d3-86d57785fcbb
+
+	measure 'Avg Actual Lead Days' = AVERAGE ( fact_purchase_orders[ActualLeadDays] )
+		formatString: 0.0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 178b8dec-506c-4ca5-b76d-ef7d64d7ede4
+
+	measure 'Avg Planned Lead Days' = AVERAGEX ( fact_purchase_orders, RELATED ( dim_supplier[PlannedLeadDays] ) )
+		formatString: 0.0
+		displayFolder: 1 Supplier Performance
+		lineageTag: b327dc7d-500e-4825-bb25-4f0f965ff201
+
+	measure 'Lead Time Slip (days)' = [Avg Actual Lead Days] - [Avg Planned Lead Days]
+		formatString: +0.0;-0.0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 2cc18845-6533-4ee7-9ebf-e2632a9b12b5
+
+	measure 'Open Overdue Lines' = CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[Status] = "Open - overdue" )
+		formatString: #,0;-#,0
+		displayFolder: 1 Supplier Performance
+		lineageTag: 46c19472-ddd8-45e0-bb68-03d30402d7ba
+
+	measure 'Problem Supplier OTIF %' = CALCULATE ( [OTIF %], fact_purchase_orders[SupplierID] IN { 1, 3, 6 } )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: 8f391604-8a38-4e5e-9cbd-ca5a31dfc27e
+
+	measure 'Other Supplier OTIF %' = CALCULATE ( [OTIF %], NOT fact_purchase_orders[SupplierID] IN { 1, 3, 6 } )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: 905a9a82-bebb-41b8-80ae-9923bc2c854d
+
+	measure 'Problem Supplier Share of Failures %' = DIVIDE ( CALCULATE ( [Failed Lines], fact_purchase_orders[SupplierID] IN { 1, 3, 6 } ), [Failed Lines] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: f987acbc-83f0-4ca4-8a7a-e2eb39cdb17a
+
+	measure 'Problem Supplier Share of PO Value %' = DIVIDE ( CALCULATE ( [PO Value], fact_purchase_orders[SupplierID] IN { 1, 3, 6 } ), [PO Value] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 1 Supplier Performance
+		lineageTag: e997083e-196c-4ca8-823a-1b72585a17ee
+
+	measure 'Sales Value' = SUM ( fact_inventory[SalesValue] )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: ebdbf365-5aec-45a6-a52b-a0e8b329c2ff
+
+	measure 'Sales Value PY' = CALCULATE ( [Sales Value], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: 2af96631-11bb-44b8-9a43-e41c40b76543
+
+	measure 'Sales YoY %' = DIVIDE ( [Sales Value] - [Sales Value PY], [Sales Value PY] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: 32c420f0-60a6-4066-8028-b0eef9c60370
+
+	measure 'Demand Units' = SUM ( fact_inventory[DemandUnits] )
+		formatString: #,0;-#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: 54135598-601f-423e-b8a3-40b615f11d71
+
+	measure 'Sold Units' = SUM ( fact_inventory[SoldUnits] )
+		formatString: #,0;-#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: e228935b-233c-4776-a0d5-bcbcb7ac1d08
+
+	measure 'Lost Sales Units' = SUM ( fact_inventory[LostSalesUnits] )
+		formatString: #,0;-#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: 9fa3eaff-0d69-446a-bf37-5b7c6834d49b
+
+	measure 'Lost Sales Value' = VAR v = SUM ( fact_inventory[LostSalesValue] ) RETURN IF ( v > 0, v )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: 7cf445b5-fb43-4d74-a635-1c3a1ee699a2
+
+	measure 'Lost Sales Value PY' = CALCULATE ( [Lost Sales Value], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: 389b4108-92e7-4a1c-859a-5a68f1a9ef89
+
+	measure 'Lost Sales % of Demand' = DIVIDE ( [Lost Sales Value], [Sales Value] + [Lost Sales Value] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: 20b1f97a-0a5b-4b4b-9299-0f7c17573441
+
+	measure 'Fill Rate %' = DIVIDE ( [Sold Units], [Demand Units] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: 5e99ea97-c409-46da-9e07-b650bfa00c2e
+
+	measure 'Fill Rate % PY' = CALCULATE ( [Fill Rate %], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: c9364fa2-5dc7-406b-b56a-b095909c1f78
+
+	measure 'Stockout Rate %' = DIVIDE ( SUM ( fact_inventory[StockoutDays] ), COUNTROWS ( fact_inventory ) * 30.42 )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: 00f68cab-b0ed-4249-a45c-d98ca32327b5
+
+	measure 'Stockout Rate % PY' = CALCULATE ( [Stockout Rate %], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: 3bce1787-d01a-473a-9919-518194ed0cce
+
+	measure 'Cross-Ship Units' = SUM ( fact_inventory[CrossShipInUnits] )
+		formatString: #,0;-#,0
+		displayFolder: 2 Sales & Service
+		lineageTag: 71cbb103-c0e4-4a32-9954-ca59cb125041
+
+	measure 'Cross-Ship Share %' = DIVIDE ( [Cross-Ship Units], [Sold Units] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: 4bc3c2d3-d5e7-482c-acdc-3a015c27bc81
+
+	measure 'Lost Sales from Problem Suppliers %' = DIVIDE ( CALCULATE ( [Lost Sales Value], fact_inventory[SupplierID] IN { 1, 3, 6 } ), [Lost Sales Value] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 2 Sales & Service
+		lineageTag: 7090ce62-68f2-449d-9576-8551430752d7
+
+	measure COGS = SUM ( fact_inventory[COGS] )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Inventory
+		lineageTag: 408d9fa5-a7a4-4a6b-a3eb-6b232a3218fc
+
+	measure 'Closing Inventory Value' = VAR m = MAX ( fact_inventory[MonthStart] ) RETURN CALCULATE ( SUM ( fact_inventory[ClosingValue] ), dim_date[Date] = m )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Inventory
+		lineageTag: 41b0c80f-74d5-4ca4-b7e6-9dda61ca8c2d
+
+	measure 'Closing Inventory Value PY' = CALCULATE ( [Closing Inventory Value], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Inventory
+		lineageTag: d3c38344-9789-4344-93de-bb2b04dbce67
+
+	measure 'Avg Inventory Value' = DIVIDE ( SUMX ( fact_inventory, fact_inventory[AvgOnHandUnits] * RELATED ( dim_product[UnitCost] ) ), DISTINCTCOUNT ( fact_inventory[MonthStart] ) )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Inventory
+		lineageTag: a779e51e-96b2-4162-a5e5-7954b450835d
+
+	measure 'Inventory Turns' = DIVIDE ( [COGS], [Avg Inventory Value] ) * DIVIDE ( 12, DISTINCTCOUNT ( fact_inventory[MonthStart] ) )
+		formatString: 0.0\x
+		displayFolder: 3 Inventory
+		lineageTag: 2c55b748-86ad-4430-824a-de79748fc211
+
+	measure 'Days of Supply' = DIVIDE ( [Closing Inventory Value], DIVIDE ( [COGS], COUNTROWS ( dim_date ) ) )
+		formatString: 0
+		displayFolder: 3 Inventory
+		lineageTag: 46cfd5bd-01f7-42c8-a73c-602ce1f64306
+
+	measure 'Days of Supply PY' = CALCULATE ( [Days of Supply], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: 0
+		displayFolder: 3 Inventory
+		lineageTag: 245e15de-09b9-4c8d-b638-c31ce27fce33
+
+	measure 'Excess Inventory Value' = VAR m = MAX ( fact_inventory[MonthStart] ) RETURN CALCULATE ( SUM ( fact_inventory[ExcessValue] ), dim_date[Date] = m )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Inventory
+		lineageTag: 64259b9e-114e-4078-8b71-d349acc8de91
+
+	measure 'Excess Inventory Value PY' = CALCULATE ( [Excess Inventory Value], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Inventory
+		lineageTag: 43f4a892-6033-4b19-9790-6915da2a20e4
+
+	measure 'Excess Share %' = DIVIDE ( [Excess Inventory Value], [Closing Inventory Value] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 3 Inventory
+		lineageTag: 2806f652-ea97-4f08-b3d8-307a92c8cac4
+
+	measure 'C-Class Days of Supply' = CALCULATE ( [Days of Supply], dim_product[ABCClass] = "C" )
+		formatString: 0
+		displayFolder: 3 Inventory
+		lineageTag: 52b9a7d8-e975-44ee-8d85-25758d91bbbc
+
+	measure 'XS Days of Supply' = IF ( [Excess Inventory Value] > 0, [Days of Supply] )
+		formatString: 0
+		displayFolder: 3 Inventory
+		lineageTag: 5a9a14db-57b9-46ed-8621-4c35a5152a0c
+
+	measure 'XS Excess Value' = VAR v = [Excess Inventory Value] RETURN IF ( v > 0, v )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 3 Inventory
+		lineageTag: e26d56b2-a469-4912-9db8-7ff43a7af726
+
+	measure 'XS Closing Units' = IF ( [Excess Inventory Value] > 0, VAR m = MAX ( fact_inventory[MonthStart] ) RETURN CALCULATE ( SUM ( fact_inventory[ClosingUnits] ), dim_date[Date] = m ) )
+		formatString: #,0;-#,0
+		displayFolder: 3 Inventory
+		lineageTag: bf995970-2631-4e47-a185-a96807c1c6b4
+
+	measure 'Freight Cost' = SUM ( fact_shipments[FreightCost] )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 4 Freight
+		lineageTag: 834b4bf1-12a1-452c-9462-f844c68b2097
+
+	measure 'Freight Cost PY' = CALCULATE ( [Freight Cost], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 4 Freight
+		lineageTag: e8113058-c1c7-443d-babb-fffa0d0feb33
+
+	measure 'Freight % of Sales' = DIVIDE ( [Freight Cost], CALCULATE ( [Sales Value], REMOVEFILTERS ( dim_product ) ) )
+		formatString: 0.00%
+		displayFolder: 4 Freight
+		lineageTag: 4a184abb-3e56-4af5-9b5a-828644e2160a
+
+	measure 'Freight % of Sales PY' = CALCULATE ( [Freight % of Sales], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: 0.00%
+		displayFolder: 4 Freight
+		lineageTag: bf390d8b-2c11-4a5d-b796-de6bdcbb13f9
+
+	measure 'Expedited Freight' = CALCULATE ( [Freight Cost], fact_shipments[ShipmentType] = "Expedited cross-ship" )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 4 Freight
+		lineageTag: a9d71c4f-743e-4ec8-aeb1-b85b3c9ba8ae
+
+	measure 'Expedited Freight PY' = CALCULATE ( [Expedited Freight], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 4 Freight
+		lineageTag: a38bc212-5d3a-4560-9e84-308cad241f95
+
+	measure 'Expedited Share %' = DIVIDE ( [Expedited Freight], [Freight Cost] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 4 Freight
+		lineageTag: 0a8fd453-9aff-4fc1-82c4-1bf0e5fc9b5f
+
+	measure 'Regular Freight' = CALCULATE ( [Freight Cost], fact_shipments[ShipmentType] = "Regular dealer delivery" )
+		formatString: \₹#,0;-\₹#,0
+		displayFolder: 4 Freight
+		lineageTag: b4d44611-814e-46fe-a053-9d6694234f79
+
+	measure Shipments = COUNTROWS ( fact_shipments )
+		formatString: #,0;-#,0
+		displayFolder: 4 Freight
+		lineageTag: e9880d89-919e-4ed6-ae67-5c14ec1aa9a9
+
+	measure 'Freight per Kg' = DIVIDE ( [Freight Cost], SUM ( fact_shipments[WeightKg] ) )
+		formatString: \₹0.00
+		displayFolder: 4 Freight
+		lineageTag: bc6b9abf-807d-4b0f-8897-a3a1b3b0e0a3
+
+	measure 'Freight per Unit Sold' = DIVIDE ( [Freight Cost], CALCULATE ( [Sold Units], REMOVEFILTERS ( dim_product ) ) )
+		formatString: \₹#,0
+		displayFolder: 4 Freight
+		lineageTag: 87953c15-9713-47c6-8867-5c4d65f29ac1
+
+	measure 'Shipment On-Time %' = AVERAGE ( fact_shipments[DeliveredOnTime] )
+		formatString: 0.0%;-0.0%
+		displayFolder: 4 Freight
+		lineageTag: a68d40e5-009f-4514-a576-aa9dd4f7f9a5
+
+	measure 'Sales Value Cr' = DIVIDE ( [Sales Value], 1e7 )
+		formatString: \₹0.00\ \C\r;-\₹0.00\ \C\r
+		displayFolder: 5 Cards
+		lineageTag: 8a3e6238-181f-44b5-b7e6-f1d15bced1d0
+
+	measure 'Lost Sales Value Cr' = DIVIDE ( [Lost Sales Value], 1e7 )
+		formatString: \₹0.00\ \C\r;-\₹0.00\ \C\r
+		displayFolder: 5 Cards
+		lineageTag: ecb905a0-ea14-41c5-9a84-5ba3580dffbf
+
+	measure 'PO Value Cr' = DIVIDE ( [PO Value], 1e7 )
+		formatString: \₹0.00\ \C\r;-\₹0.00\ \C\r
+		displayFolder: 5 Cards
+		lineageTag: 2715907a-33a4-4cb0-8aab-f254400253cf
+
+	measure 'Closing Inventory Value Cr' = DIVIDE ( [Closing Inventory Value], 1e7 )
+		formatString: \₹0.00\ \C\r;-\₹0.00\ \C\r
+		displayFolder: 5 Cards
+		lineageTag: 028c760a-aed9-4253-8c85-8b24c3abf928
+
+	measure 'Excess Inventory Value Cr' = DIVIDE ( [Excess Inventory Value], 1e7 )
+		formatString: \₹0.00\ \C\r;-\₹0.00\ \C\r
+		displayFolder: 5 Cards
+		lineageTag: 4f3c616f-2516-4790-9ef0-00a434fdacf6
+
+	measure 'Expedited Freight Cr' = DIVIDE ( [Expedited Freight], 1e7 )
+		formatString: \₹0.00\ \C\r;-\₹0.00\ \C\r
+		displayFolder: 5 Cards
+		lineageTag: 1193b4f6-ba16-44fd-8f32-aae5ec1d6ee5
+
+	measure 'Lost Sales Value L' = DIVIDE ( [Lost Sales Value], 1e5 )
+		formatString: \₹0.0\ \L;-\₹0.0\ \L
+		displayFolder: 5 Cards
+		lineageTag: 50df2fb6-4f3b-471c-8c41-63d9837f5540
+
+	measure 'Lost Sales Value PY L' = DIVIDE ( [Lost Sales Value PY], 1e5 )
+		formatString: \₹0.0\ \L;-\₹0.0\ \L
+		displayFolder: 5 Cards
+		lineageTag: 86dd2f06-a554-4227-b10a-bf65ca4df66e
+
+	measure 'Regular Freight Cr' = DIVIDE ( [Regular Freight], 1e7 )
+		formatString: \₹0.00\ \C\r;-\₹0.00\ \C\r
+		displayFolder: 5 Cards
+		lineageTag: 6d40a7fa-7495-4a5e-bdcc-9c1b3b6a0f14
+
+	measure 'Expedited Freight L' = DIVIDE ( [Expedited Freight], 1e5 )
+		formatString: \₹0.0\ \L;-\₹0.0\ \L
+		displayFolder: 5 Cards
+		lineageTag: 6770d20d-f06e-42da-aed1-40127f8e0d03
+
+	measure 'Excess Inventory Value L' = DIVIDE ( [Excess Inventory Value], 1e5 )
+		formatString: \₹0.0\ \L;-\₹0.0\ \L
+		displayFolder: 5 Cards
+		lineageTag: 48800479-9c31-43a2-a9f3-ded48345043d
+
+	column Dummy
+		dataType: int64
+		isHidden
+		lineageTag: d3ebfd08-ba33-4ca8-b6d9-5d454e3176af
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Dummy", 1 )
+

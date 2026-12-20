@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","dim_product","dim_supplier","dim_warehouse","fact_purchase_orders","fact_inventory","fact_shipments"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+ref table dim_product
+ref table dim_supplier
+ref table dim_warehouse
+ref table fact_purchase_orders
+ref table fact_inventory
+ref table fact_shipments
+ref table dim_date
+ref table _Measures
+

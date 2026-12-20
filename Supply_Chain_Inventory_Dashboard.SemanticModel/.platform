@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Supply_Chain_Inventory_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1f647a56-757a-41b4-af5e-32b2525836d4"
+  }
+}

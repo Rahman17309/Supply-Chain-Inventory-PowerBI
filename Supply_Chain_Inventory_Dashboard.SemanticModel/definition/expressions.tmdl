@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\Ethan\OneDrive\Dokumenty\PowerBI-Projects\05-Supply-Chain-Inventory\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: edb4047a-fc72-4229-aaf2-e5ff8f3f0ac8
+
+	annotation PBI_ResultType = Text
+

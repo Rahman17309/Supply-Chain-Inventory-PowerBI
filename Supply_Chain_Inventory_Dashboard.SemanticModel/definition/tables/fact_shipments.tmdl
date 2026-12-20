@@ -1,0 +1,71 @@
+table fact_shipments
+	lineageTag: f28dcf03-341e-4410-9db1-519de17bcbaf
+
+	column ShipmentID
+		dataType: string
+		lineageTag: b399e313-6460-42c3-bd64-7c2738a454b4
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+	column ShipDate
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 18e9cb9a-66d0-4e05-b842-ecdab72484d4
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OriginWarehouseID
+		dataType: int64
+		isHidden
+		lineageTag: cd3506e5-c735-4dc3-adb1-afe26ab0054e
+		summarizeBy: none
+		sourceColumn: OriginWarehouseID
+
+	column DestWarehouseID
+		dataType: int64
+		isHidden
+		lineageTag: 2d8b5002-1d74-49af-b12c-4e65ae3a25a2
+		summarizeBy: none
+		sourceColumn: DestWarehouseID
+
+	column Mode
+		dataType: string
+		lineageTag: 15839d79-a63d-4e13-a55c-1c225baa81ab
+		summarizeBy: none
+		sourceColumn: Mode
+
+	column ShipmentType
+		dataType: string
+		lineageTag: 3b96f7a0-9753-4000-8ed1-f91c88e11e73
+		summarizeBy: none
+		sourceColumn: ShipmentType
+
+	column WeightKg
+		dataType: double
+		formatString: #,0.##
+		lineageTag: 7b71caf8-0ce0-4704-91e0-3407be0da2fc
+		summarizeBy: none
+		sourceColumn: WeightKg
+
+	column FreightCost
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: efc4edb0-4faf-4ec9-a21d-4ebde225e100
+		summarizeBy: none
+		sourceColumn: FreightCost
+
+	column DeliveredOnTime
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b8e4219-9d1c-48c5-822d-bf0959471649
+		summarizeBy: none
+		sourceColumn: DeliveredOnTime
+
+	partition fact_shipments = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents(DataFolder & "fact_shipments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"ShipDate", "OriginWarehouseID", "DestWarehouseID", "WeightKg", "FreightCost", "DeliveredOnTime"}), Typed = Table.TransformColumnTypes(Blanks, {{"ShipmentID", type text}, {"ShipDate", type date}, {"OriginWarehouseID", Int64.Type}, {"DestWarehouseID", Int64.Type}, {"Mode", type text}, {"ShipmentType", type text}, {"WeightKg", type number}, {"FreightCost", type number}, {"DeliveredOnTime", Int64.Type}}, "en-US") in Typed
+
+	annotation PBI_ResultType = Table
+

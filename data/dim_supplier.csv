@@ -1,0 +1,19 @@
+SupplierID,Supplier,City,State,Country,SupplierType,PlannedLeadDays,Category
+1,Coolbreeze Electricals,Shenzhen,Guangdong,China,Import,42,Air Conditioners
+2,Himgiri Cooling Systems,Sri City,Andhra Pradesh,India,Domestic,16,Air Conditioners
+3,Arctic Line Industries,Baddi,Himachal Pradesh,India,Domestic,14,Refrigerators
+4,Shital Refrigeration,Ranjangaon,Maharashtra,India,Domestic,15,Refrigerators
+5,Kaveri Cold Tech,Sanand,Gujarat,India,Domestic,13,Refrigerators
+6,Sudha Appliances,Chakan,Maharashtra,India,Domestic,12,Washing Machines
+7,Laundrix Electro,Neemrana,Rajasthan,India,Domestic,14,Washing Machines
+8,Nirmal Aqua Systems,Noida,Uttar Pradesh,India,Domestic,10,Water Purifiers
+9,Jalshakti Filters,Hosur,Tamil Nadu,India,Domestic,11,Water Purifiers
+10,Rasoi Kitchenware,Rajkot,Gujarat,India,Domestic,9,Kitchen Appliances
+11,Annapurna Electricals,Faridabad,Haryana,India,Domestic,10,Kitchen Appliances
+12,Ningbo HomeTech,Ningbo,Zhejiang,China,Import,38,Kitchen Appliances
+13,Pawan Fans & Motors,Coimbatore,Tamil Nadu,India,Domestic,9,Fans & Coolers
+14,Thandak Coolers,Indore,Madhya Pradesh,India,Domestic,10,Fans & Coolers
+15,Vayu Electricals,Haridwar,Uttarakhand,India,Domestic,12,Fans & Coolers
+16,Gangotri Appliances,Roorkee,Uttarakhand,India,Domestic,12,Water Purifiers
+17,Tejas Electrotech,Hosur,Tamil Nadu,India,Domestic,13,Washing Machines
+18,Sagar Coolers,Ahmedabad,Gujarat,India,Domestic,15,Air Conditioners

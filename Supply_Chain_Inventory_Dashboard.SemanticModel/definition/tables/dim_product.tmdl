@@ -1,0 +1,61 @@
+table dim_product
+	lineageTag: 569b402a-ce85-420d-99cd-6af258a82c37
+
+	column SKU
+		dataType: string
+		lineageTag: 9af9848d-890c-4865-afa5-895761e4112c
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column Product
+		dataType: string
+		lineageTag: c77f26a2-23b3-4171-a571-089406ee6101
+		summarizeBy: none
+		sourceColumn: Product
+
+	column Category
+		dataType: string
+		lineageTag: 9a460ecb-354a-475c-aa61-9d0a579acee4
+		summarizeBy: none
+		sourceColumn: Category
+
+	column ABCClass
+		dataType: string
+		lineageTag: 9cf15628-870c-4306-adbb-f8d1521a6ce6
+		summarizeBy: none
+		sourceColumn: ABCClass
+
+	column SupplierID
+		dataType: int64
+		isHidden
+		lineageTag: 67fddcd6-f2af-44f1-a043-afcfa0cba1a9
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+	column UnitPrice
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 5fc5d603-8c45-4641-9246-a26acb6ba8cc
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column UnitCost
+		dataType: double
+		formatString: \₹#,0
+		lineageTag: 67914d67-5ec2-425c-b084-d41899806771
+		summarizeBy: none
+		sourceColumn: UnitCost
+
+	column WeightKg
+		dataType: double
+		formatString: #,0.##
+		lineageTag: 3da81012-6487-4e7f-9ccc-e159095d4e84
+		summarizeBy: none
+		sourceColumn: WeightKg
+
+	partition dim_product = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"SupplierID", "UnitPrice", "UnitCost", "WeightKg"}), Typed = Table.TransformColumnTypes(Blanks, {{"SKU", type text}, {"Product", type text}, {"Category", type text}, {"ABCClass", type text}, {"SupplierID", Int64.Type}, {"UnitPrice", type number}, {"UnitCost", type number}, {"WeightKg", type number}}, "en-US") in Typed
+
+	annotation PBI_ResultType = Table
+

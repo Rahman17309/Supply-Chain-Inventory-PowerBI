@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Supply_Chain_Inventory_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eb56235a-756c-4b83-847e-5a42887c5ea0"
+  }
+}

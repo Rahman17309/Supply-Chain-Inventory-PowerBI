@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "execSummary01",
+    "supplierPerf01",
+    "inventoryFreight01"
+  ],
+  "activePageName": "execSummary01"
+}

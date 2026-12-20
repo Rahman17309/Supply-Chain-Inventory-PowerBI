@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "aa39ca4d040d1159b5a1",
+  "position": {
+    "x": 1280,
+    "y": 668,
+    "z": 33,
+    "height": 388,
+    "width": 616,
+    "tabOrder": 33
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "🎯 Recommendations (₹ impact)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#E11D48",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Re-set C-class forecasts to the FY26 run-rate and cut order cover from 75 to 45 days. That frees ₹3.95 Cr of excess stock (about ₹0.7 Cr a year in carrying cost).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F1E33",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Before the Apr-Jun 2026 AC season, add 15 days of safety stock for A-class models from the 3 problem suppliers: ₹14.3 Cr of stock, about ₹2.6 Cr a year to carry, protecting ₹25.7 Cr of sales.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F1E33",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Move 40% of their A-class volume to reliable alternates (Himgiri, Shital, Kaveri, Laundrix, Tejas). Add OTIF penalty clauses below 90%.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F1E33",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Recovering 60% of lost sales is worth about ₹15 Cr revenue / ₹4.4 Cr gross margin. It also avoids most of the ₹1.89 Cr express freight.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#0F1E33",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF1F3'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF1F3'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

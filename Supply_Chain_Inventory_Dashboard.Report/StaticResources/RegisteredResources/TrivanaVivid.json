@@ -1,0 +1,28 @@
+{
+  "name": "Trivana Vivid",
+  "dataColors": [
+    "#4F46E5",
+    "#0D9488",
+    "#F59E0B",
+    "#E11D48",
+    "#0284C7",
+    "#DB2777",
+    "#818CF8",
+    "#14B8A6",
+    "#FB923C",
+    "#22C55E"
+  ],
+  "foreground": "#0F1E33",
+  "foregroundNeutralSecondary": "#44546A",
+  "background": "#FFFFFF",
+  "backgroundLight": "#EEF2F8",
+  "tableAccent": "#4F46E5",
+  "good": "#0D9488",
+  "neutral": "#F59E0B",
+  "bad": "#E11D48",
+  "maximum": "#E11D48",
+  "center": "#FDE68A",
+  "minimum": "#99F6E4",
+  "hyperlink": "#4F46E5",
+  "visitedHyperlink": "#13294B"
+}
